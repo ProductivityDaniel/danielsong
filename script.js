@@ -15,15 +15,40 @@ if (scene) {
 
 /* bottom text */
 const bottom = document.querySelector('#bottom');
-const defaultText = bottom.textContent;
+const caption = document.createElement('span'); /* fades separately from the bar */
+caption.className = 'caption hidden';
+bottom.appendChild(caption);
 document.querySelectorAll('[data-desc]').forEach(function(el) {
     el.addEventListener('mouseenter', function() {
-        bottom.textContent = defaultText + ' · ' + el.dataset.desc; 
+        caption.textContent = ' · ' + el.dataset.desc; 
+        caption.classList.remove('hidden');
     }); 
     el.addEventListener('mouseleave', function() {
-        bottom.textContent = defaultText; 
+        caption.classList.add('hidden');
     });
 });
+
+/* gallery photos fade in once they are loaded and on screen */
+const photos = document.querySelectorAll('#gallery img');
+if (photos.length) {
+    const show = function(img) {
+        if (img.complete) {
+            img.classList.add('visible');
+        } else {
+            img.addEventListener('load', function() { img.classList.add('visible'); }, { once: true });
+            img.addEventListener('error', function() { img.classList.add('visible'); }, { once: true });
+        }
+    };
+    const watcher = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                show(entry.target);
+                watcher.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    photos.forEach(function(img) { watcher.observe(img); });
+}
 
 /* paper clip & pencil moving */ 
 const paperclip = document.getElementById('paperclip');

@@ -12,6 +12,7 @@ This is the main webpage of the portfolio webpage.
     <link href="https://fonts.googleapis.com/css2?family=Spectral&display=swap" rel="stylesheet">
     <link rel="stylesheet" href = "style.css"> 
     <title>daniel song · gallery</title>
+    <script>document.documentElement.classList.add('js')</script> <!-- lets photos start hidden only if js is on -->
     <link rel="icon" class="photo" type="image/png" href="logo.png">
 </head>
 <body>
@@ -23,7 +24,7 @@ This is the main webpage of the portfolio webpage.
                 <a href="#">gallery *</a>
                 <a href="about.html">about me</a>
                 <a href="projects.html">projects</a>
-                <!--<a href="#">music</a>-->
+                <a href="music.html">music</a>
                 <a href="contact.html">contact</a>
                 <a id="ig_logo" href="https://www.instagram.com/snippetsofsong/">
                     <svg width="24px" height="24px" stroke-width="1.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" color="#000000"><path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M3 16V8C3 5.23858 5.23858 3 8 3H16C18.7614 3 21 5.23858 21 8V16C21 18.7614 18.7614 21 16 21H8C5.23858 21 3 18.7614 3 16Z" stroke="#000000" stroke-width="1.5"></path><path d="M17.5 6.51L17.51 6.49889" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -35,11 +36,11 @@ This is the main webpage of the portfolio webpage.
            <section id="bottom">© daniel song 2026</section>
 
             <section id="gallery"> 
-                <img data-desc="nap, osaka 2024" src="https://pub-c67221fc5f914072b66bd39d28590d0f.r2.dev/japan4.webp" alt="people sitting with skyline">
-                <img data-desc="boat, tokyo 2024" src="https://pub-c67221fc5f914072b66bd39d28590d0f.r2.dev/japan2.webp" alt="lake with boat">
-                <img data-desc="fishing, brisbane 2025" src="https://pub-c67221fc5f914072b66bd39d28590d0f.r2.dev/sydney2.webp" alt="people fishing on rocks">
-                <img data-desc="bridge, sydney 2025" src="https://pub-c67221fc5f914072b66bd39d28590d0f.r2.dev/sydney4.webp" alt="silhouette of people walking on bridge">
-                <img class="single" data-desc="building, toronto 2023" src="https://pub-c67221fc5f914072b66bd39d28590d0f.r2.dev/toronto1.webp" alt="building mosaic">
+                <img data-desc="nap, osaka 2024" src="https://pub-c67221fc5f914072b66bd39d28590d0f.r2.dev/japan4.webp" alt="people sitting with skyline" width="2400" height="1600">
+                <img data-desc="boat, tokyo 2024" src="https://pub-c67221fc5f914072b66bd39d28590d0f.r2.dev/japan2.webp" alt="lake with boat" width="2400" height="1600">
+                <img data-desc="fishing, brisbane 2025" src="https://pub-c67221fc5f914072b66bd39d28590d0f.r2.dev/sydney2.webp" alt="people fishing on rocks" width="2400" height="1600" loading="lazy">
+                <img data-desc="bridge, sydney 2025" src="https://pub-c67221fc5f914072b66bd39d28590d0f.r2.dev/sydney4.webp" alt="silhouette of people walking on bridge" width="2400" height="1600" loading="lazy">
+                <img class="single" data-desc="building, toronto 2023" src="https://pub-c67221fc5f914072b66bd39d28590d0f.r2.dev/toronto1.webp" alt="building mosaic" width="1600" height="2400" loading="lazy">
             </section>
     </div>
     <script src="script.js"></script>

@@ -16,7 +16,7 @@
 }
 
 .name {
-    transition: translate 0.4s ease;
+    transition: translate 0.5s var(--ease);
     cursor: pointer;
 }
 
@@ -29,19 +29,19 @@
     max-width: 80%;
 }
 
-#projectgallery {
+.projectgallery {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--gallerygap);
 }
 
-#projectgallery img {
+.projectgallery img {
   width: 70%;
   object-fit: contain;
 }
 
 #content {
-  animation: fadein 1s ease-in forwards;
+  animation: fadein 0.9s var(--ease) both;
 }
 
 .github {
@@ -50,4 +50,55 @@
 
 img {
     margin-bottom: 10%;
+}
+
+.nolink {
+    cursor: default;
+}
+
+.nolink:hover {
+    translate: none;
+}
+
+.project {
+    margin-bottom: 8%;
+}
+
+/* two photos side by side, with captions */
+.projectgallery.pair {
+    gap: 16px;
+    max-width: 80%;
+}
+
+.projectgallery.pair img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 0;
+}
+
+figcaption {
+    font-size: 0.75rem;
+    color: var(--text2);
+    margin-top: 6px;
+}
+
+@media (max-width: 700px) {
+    #content {
+        margin: 32px 20px 60px;
+    }
+
+    .description {
+        max-width: 100%;
+    }
+
+    .projectgallery, .projectgallery.pair {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+    }
+
+    .projectgallery img {
+        width: 100%;
+        max-width: 100% !important;
+    }
 }
